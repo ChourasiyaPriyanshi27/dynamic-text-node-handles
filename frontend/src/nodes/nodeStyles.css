@@ -1,0 +1,403 @@
+/* nodeStyles.css - Cohesive theming for all pipeline nodes */
+
+:root {
+  --node-bg: #1a1d24;
+  --node-border: #2d3748;
+  --node-border-hover: #4a5568;
+  --node-header-bg: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+  --node-text: #e2e8f0;
+  --node-text-muted: #a0aec0;
+  --node-accent: #6366f1;
+  --node-accent-hover: #818cf8;
+  --node-input-bg: #0d1117;
+  --node-input-border: #30363d;
+  --node-input-focus: #6366f1;
+  --node-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --node-radius: 12px;
+  --handle-size: 12px;
+}
+
+/* Base Node Container */
+.pipeline-node {
+  min-width: 220px;
+  background: var(--node-bg);
+  border: 1px solid var(--node-border);
+  border-radius: var(--node-radius);
+  box-shadow: var(--node-shadow);
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+  font-size: 12px;
+  color: var(--node-text);
+  overflow: visible;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.pipeline-node:hover {
+  border-color: var(--node-border-hover);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Node Header */
+.pipeline-node__header {
+  background: var(--node-header-bg);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--node-border);
+  border-radius: var(--node-radius) var(--node-radius) 0 0;
+}
+
+.pipeline-node__icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.pipeline-node__title {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--node-text);
+}
+
+.pipeline-node__badge {
+  margin-left: auto;
+  background: var(--node-accent);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* Node Content Area */
+.pipeline-node__content {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--node-bg);
+  border-radius: 0 0 var(--node-radius) var(--node-radius);
+}
+
+/* Form Fields */
+.node-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.node-field--horizontal {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.node-field__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--node-text-muted);
+  font-weight: 500;
+}
+
+.node-field__input {
+  background: var(--node-input-bg);
+  border: 1px solid var(--node-input-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--node-text);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.node-field__input:focus {
+  border-color: var(--node-input-focus);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.node-field__input::placeholder {
+  color: var(--node-text-muted);
+  opacity: 0.6;
+}
+
+.node-field__select {
+  background: var(--node-input-bg);
+  border: 1px solid var(--node-input-border);
+  border-radius: 6px;
+  padding: 8px 28px 8px 10px;
+  color: var(--node-text);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a0aec0' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  transition: border-color 0.2s ease;
+}
+
+.node-field__select:focus {
+  border-color: var(--node-input-focus);
+}
+
+.node-field__textarea {
+  background: var(--node-input-bg);
+  border: 1px solid var(--node-input-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--node-text);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  min-height: 60px;
+  transition: border-color 0.2s ease;
+}
+
+.node-field__textarea:focus {
+  border-color: var(--node-input-focus);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Checkbox & Toggle */
+.node-field__checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.node-field__checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--node-accent);
+  cursor: pointer;
+}
+
+/* Slider/Range */
+.node-field__range {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--node-accent);
+  cursor: pointer;
+}
+
+.node-field__range-value {
+  font-size: 11px;
+  color: var(--node-accent);
+  font-weight: 500;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Static Text Display */
+.node-field__display {
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--node-text);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Handle Styles */
+.pipeline-node .react-flow__handle {
+  width: var(--handle-size);
+  height: var(--handle-size);
+  border: 2px solid var(--node-border);
+  background: var(--node-bg);
+  transition: all 0.2s ease;
+}
+
+.pipeline-node .react-flow__handle:hover {
+  transform: scale(1.2);
+  border-color: var(--node-accent);
+  background: var(--node-accent);
+}
+
+.pipeline-node .react-flow__handle-left {
+  left: -7px;
+}
+
+.pipeline-node .react-flow__handle-right {
+  right: -7px;
+}
+
+/* Handle Labels */
+.handle-label {
+  position: absolute;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--node-text-muted);
+  white-space: nowrap;
+}
+
+.handle-label--left {
+  left: 8px;
+}
+
+.handle-label--right {
+  right: 8px;
+}
+
+/* Node Color Variants */
+.pipeline-node--input .pipeline-node__header {
+  background: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+}
+
+.pipeline-node--output .pipeline-node__header {
+  background: linear-gradient(135deg, #7c2d12 0%, #6b2100 100%);
+}
+
+.pipeline-node--llm .pipeline-node__header {
+  background: linear-gradient(135deg, #5b21b6 0%, #4c1d95 100%);
+}
+
+.pipeline-node--text .pipeline-node__header {
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+}
+
+.pipeline-node--transform .pipeline-node__header {
+  background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+}
+
+.pipeline-node--logic .pipeline-node__header {
+  background: linear-gradient(135deg, #be185d 0%, #9d174d 100%);
+}
+
+.pipeline-node--data .pipeline-node__header {
+  background: linear-gradient(135deg, #0e7490 0%, #0c5064 100%);
+}
+
+.pipeline-node--api .pipeline-node__header {
+  background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%);
+}
+
+/* Divider */
+.node-divider {
+  height: 1px;
+  background: var(--node-border);
+  margin: 4px 0;
+}
+
+/* Row Layout */
+.node-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.node-row--between {
+  justify-content: space-between;
+}
+
+/* Tags */
+.node-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.node-tag {
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--node-accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* Variable Tags - special styling for detected variables */
+.node-tag--variable {
+  background: rgba(129, 140, 248, 0.2);
+  color: #a5b4fc;
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Resizable Textarea for Text Node */
+.node-field__textarea--resizable {
+  resize: none;
+  overflow: hidden;
+  transition: height 0.15s ease, border-color 0.2s ease;
+  line-height: 1.5;
+}
+
+/* Text Node specific styles */
+.pipeline-node--text {
+  transition: min-width 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ========================================
+   TEXT NODE - VectorShift Style Handles
+   ======================================== */
+
+/* Handles section - sits between header and content */
+.text-node__handles-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px 8px 0;
+  background: rgba(99, 102, 241, 0.05);
+  border-bottom: 1px solid var(--node-border);
+  position: relative;
+}
+
+/* Each handle row */
+.text-node__handle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0 6px 14px;
+  position: relative;
+}
+
+/* The actual ReactFlow handle */
+.text-node__handle-row .react-flow__handle {
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Colored indicator dot inside the node */
+.text-node__handle-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.5);
+  flex-shrink: 0;
+}
+
+/* Variable name label */
+.text-node__handle-name {
+  font-size: 12px;
+  color: #e2e8f0;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+/* Output handle styling */
+.text-node__output-handle {
+  top: 50% !important;
+}
+
+/* Highlight variables in textarea */
+.node-field__textarea--resizable::placeholder {
+  color: var(--node-text-muted);
+  opacity: 0.5;
+}
